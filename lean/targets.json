@@ -24,6 +24,30 @@
           "value": "该猜想询问，当允许的步长为正整数的阶乘时，这条贪心路径是否到达每个整数。"
         }
       },
+      "review": {
+        "boundary_cases": "Index zero supplies the initial value. The successor step covers every positive index and uses the whole prior prefix. The smallest allowed factorial index is one.",
+        "correspondence": {
+          "conclusion": "For every integer, the target requires a natural index where the sequence takes that value.",
+          "correspondence": "List exclusion, absolute distance and least rank reproduce each recurrence clause. The two successive quantifiers reproduce the COMMENTS conjecture.",
+          "definitions": "The target uses a newest-first history and the integer enumeration 0, 1, −1, 2, −2, … to implement the literal greedy rule.",
+          "hypotheses": "The fixed recurrence starts at zero. Each new term is unused and its distance from the last term is a factorial with a positive index.",
+          "reviewer": "site-review-YWdAqUrnjIQQy351DaRdevQL3uy-KzXa_yzwuvelpU8",
+          "scope": "The frozen proposition is the full occurrence conjecture. The precise order of negative terms within each block is the independent question recorded by the Trureturing archive.",
+          "source_statement": "OEIS A393434 asks whether every integer appears in the factorial Heraclitus sequence defined by its header and zero-based OFFSET."
+        },
+        "dependencies": "The target imports Mathlib and defines its own recurrence. Its positive solution imports the pinned Trureturing module and cites result directly.",
+        "domains": "Sequence indices and positive factorial witnesses use Nat. Sequence values and the universal occurrence variable use Int.",
+        "evidence": {
+          "audit_sha256": "5baf1a764ba3c4211c9adaad89789f8bcc87c8a895fbc3d626193438c723986f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "9251a6b09d9b6f08cb950f1c70a71a96cb492c1470cf8a11c33456544581d62d"
+        },
+        "nonvacuity": "a393434ExistsNext supplies a new integer at a sufficiently large factorial distance for each finite history. Thus every successor is defined.",
+        "preparer": "site-publication-0fd30adefd999226d2c11e98cb397d4a80d8f491",
+        "reviewer": "site-review-YWdAqUrnjIQQy351DaRdevQL3uy-KzXa_yzwuvelpU8",
+        "source_sha256": "d75c33342e7214a75a032984788d8c4ef551fbb8f24a4f8b21f2e775723a1864",
+        "target_digest": "d4e1847adda34bc21860fc9b2a332297b2bd3b09d7ae3414cc0d69e115fd8332"
+      },
       "source": {
         "authors": [
           "N. J. A. Sloane"
@@ -34,7 +58,7 @@
         "revision": "0fd30adefd999226d2c11e98cb397d4a80d8f491",
         "sha256": "d75c33342e7214a75a032984788d8c4ef551fbb8f24a4f8b21f2e775723a1864"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "d4e1847adda34bc21860fc9b2a332297b2bd3b09d7ae3414cc0d69e115fd8332"
     }
   }
