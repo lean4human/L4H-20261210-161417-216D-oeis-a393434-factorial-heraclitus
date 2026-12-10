@@ -1,0 +1,105 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $a\\colon\\mathbb{N}\\to\\mathbb{Z}$ be the factorial Heraclitus transform, with $a(0)=0$.",
+      "id": "domain-and-initial-term",
+      "lean_fragment": "private noncomputable def a393434Terms : ℕ → List ℤ\n  | 0 => [0]\n  | n + 1 => a393434Next (a393434Terms n) ((a393434Terms n).headD 0) :: a393434Terms n\n\nprivate noncomputable def a393434Term (n : ℕ) : ℤ := (a393434Terms n).headD 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 1$, consider the integers absent from $a(0),\\ldots,a(n-1)$",
+      "id": "all-previous-terms",
+      "lean_fragment": "private theorem a393434ExistsNext (l : List ℤ) (c : ℤ) :\n    ∃ r, a393434Unrank r ∉ l ∧ a393434IsFactorial (c - a393434Unrank r).natAbs := by",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "whose distance from $a(n-1)$ is $k!$ for some integer $k\\ge 1$.",
+      "id": "positive-factorial",
+      "lean_fragment": "private def a393434IsFactorial (d : ℕ) : Prop := ∃ k : ℕ, 1 ≤ k ∧ d = Nat.factorial k",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Eligibility uses the ordinary absolute distance $|z-a(n-1)|$ and the full history up to index $n-1$.",
+      "id": "ordinary-absolute-distance",
+      "lean_fragment": "private theorem a393434ExistsNext (l : List ℤ) (c : ℤ) :\n    ∃ r, a393434Unrank r ∉ l ∧ a393434IsFactorial (c - a393434Unrank r).natAbs := by",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Define $a(n)$ to be the eligible integer of smallest absolute value, preferring the positive integer in a tie.",
+      "id": "least-absolute-value-and-positive-tie",
+      "lean_fragment": "private noncomputable def a393434Next (l : List ℤ) (c : ℤ) : ℤ := by\n  classical exact a393434Unrank (Nat.find (a393434ExistsNext l c))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that every integer appears in the sequence, that is, $\\forall z\\in\\mathbb{Z}\\ \\exists n\\in\\mathbb{N}\\quad a(n)=z$.",
+      "id": "every-integer-occurs",
+      "lean_fragment": "def wishpool_target_prop : Prop := ∀ z : ℤ, ∃ n : ℕ, a393434Term n = z",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-0fd30adefd999226d2c11e98cb397d4a80d8f491",
+  "reading": {
+    "en": {
+      "contribution": "The frozen Lean target formalizes the entire OEIS occurrence conjecture, including the unused-term rule and positive tie preference. The pinned Trureturing theorem provides a full proof of that target.",
+      "credit": "OEIS A393434 credits the entry to N. J. A. Sloane and presents the conjecture in COMMENTS. The fixed Trureturing module supplies the formal proof.",
+      "motivation": "The greedily generated walk uses factorial jump lengths and gives priority to integers of smaller absolute value. The conjecture asks whether those local choices eventually reach each integer.",
+      "statement": "Let $a\\colon\\mathbb{N}\\to\\mathbb{Z}$ be the factorial Heraclitus transform, with $a(0)=0$. For each $n\\ge 1$, consider the integers absent from $a(0),\\ldots,a(n-1)$ whose distance from $a(n-1)$ is $k!$ for some integer $k\\ge 1$. Define $a(n)$ to be the eligible integer of smallest absolute value, preferring the positive integer in a tie.\n\nThe conjecture is that every integer appears in the sequence, that is, $\\forall z\\in\\mathbb{Z}\\ \\exists n\\in\\mathbb{N}\\quad a(n)=z$.",
+      "title": "The integer-occurrence conjecture for the factorial Heraclitus transform (OEIS A393434)"
+    },
+    "zh": {
+      "contribution": "冻结目标形式化了 OEIS 的完整整数出现猜想，包括排除全部旧项和同绝对值时优先取正数。固定版本的 Trureturing 定理给出了完整证明。",
+      "credit": "OEIS A393434 的条目署名为 N. J. A. Sloane，猜想见 COMMENTS 第二段首句。形式化证明来自固定版本的 Trureturing 声明。",
+      "motivation": "这条贪心路径以正整数的阶乘为步长，并优先走到绝对值较小的整数。猜想询问这些逐步选择能否最终到达每个整数。",
+      "statement": "设 $a\\colon\\mathbb{N}\\to\\mathbb{Z}$ 为阶乘赫拉克利特变换，且 $a(0)=0$。对每个 $n\\ge 1$，从未在 $a(0),\\ldots,a(n-1)$ 中出现、且与 $a(n-1)$ 的距离为某个正整数 $k$ 的阶乘 $k!$ 的整数中，取绝对值最小者作为 $a(n)$。绝对值相同时优先取正整数。\n\n猜想该数列遍历所有整数，即 $\\forall z\\in\\mathbb{Z}\\ \\exists n\\in\\mathbb{N}\\quad a(n)=z$。",
+      "title": "阶乘赫拉克利特变换遍历所有整数的猜想（OEIS A393434）"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-161417-216D-oeis-a393434-factorial-heraclitus",
+  "review_scope": {
+    "boundary_cases": "Index zero supplies the initial value. The successor step covers every positive index and uses the whole prior prefix. The smallest allowed factorial index is one.",
+    "correspondence": {
+      "conclusion": "For every integer, the target requires a natural index where the sequence takes that value.",
+      "correspondence": "List exclusion, absolute distance and least rank reproduce each recurrence clause. The two successive quantifiers reproduce the COMMENTS conjecture.",
+      "definitions": "The target uses a newest-first history and the integer enumeration 0, 1, −1, 2, −2, … to implement the literal greedy rule.",
+      "hypotheses": "The fixed recurrence starts at zero. Each new term is unused and its distance from the last term is a factorial with a positive index.",
+      "reviewer": "site-review-YWdAqUrnjIQQy351DaRdevQL3uy-KzXa_yzwuvelpU8",
+      "scope": "The frozen proposition is the full occurrence conjecture. The precise order of negative terms within each block is the independent question recorded by the Trureturing archive.",
+      "source_statement": "OEIS A393434 asks whether every integer appears in the factorial Heraclitus sequence defined by its header and zero-based OFFSET."
+    },
+    "dependencies": "The target imports Mathlib and defines its own recurrence. Its positive solution imports the pinned Trureturing module and cites result directly.",
+    "domains": "Sequence indices and positive factorial witnesses use Nat. Sequence values and the universal occurrence variable use Int.",
+    "nonvacuity": "a393434ExistsNext supplies a new integer at a sufficiently large factorial distance for each finite history. Thus every successor is defined.",
+    "preparer": "site-publication-0fd30adefd999226d2c11e98cb397d4a80d8f491",
+    "reviewer": "site-review-YWdAqUrnjIQQy351DaRdevQL3uy-KzXa_yzwuvelpU8",
+    "source_sha256": "d75c33342e7214a75a032984788d8c4ef551fbb8f24a4f8b21f2e775723a1864",
+    "target_digest": "d4e1847adda34bc21860fc9b2a332297b2bd3b09d7ae3414cc0d69e115fd8332"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "N. J. A. Sloane"
+    ],
+    "locator": "A393434, sequence definition and OFFSET, and COMMENTS, second paragraph opening “It is conjectured that every integer appears in this sequence.”",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credits N. J. A. Sloane and states the conjecture in COMMENTS. Trureturing proves the full integer-occurrence statement in D5.S3.Combinatorics.Permutation.FactorialHeraclitusTransform.result at 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+    "revision": "0fd30adefd999226d2c11e98cb397d4a80d8f491",
+    "sha256": "d75c33342e7214a75a032984788d8c4ef551fbb8f24a4f8b21f2e775723a1864"
+  },
+  "source_digest": "d75c33342e7214a75a032984788d8c4ef551fbb8f24a4f8b21f2e775723a1864",
+  "sources": {
+    "README.md": {
+      "sha256": "d75c33342e7214a75a032984788d8c4ef551fbb8f24a4f8b21f2e775723a1864"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Enumerate the integers by absolute value, with positive values first on ties.\nprivate def a393434Unrank (r : ℕ) : ℤ := if r % 2 = 1 then (((r + 1) / 2 : ℕ) : ℤ) else -((r / 2 : ℕ) : ℤ)\n\n-- The distance must be k! for a positive natural number k.\nprivate def a393434IsFactorial (d : ℕ) : Prop := ∃ k : ℕ, 1 ≤ k ∧ d = Nat.factorial k\n\nprivate def a393434Rank (z : ℤ) : ℕ := if 0 < z then 2 * z.toNat - 1 else 2 * (-z).toNat\n\nprivate theorem a393434UnrankRank (z : ℤ) : a393434Unrank (a393434Rank z) = z := by\n  by_cases hz : 0 < z\n  · simp only [a393434Rank, if_pos hz, a393434Unrank]\n    have ht : (z.toNat : ℤ) = z := Int.toNat_of_nonneg (by omega)\n    have hp : 0 < z.toNat := by omega\n    have hm : (2 * z.toNat - 1) % 2 = 1 := by omega\n    rw [if_pos hm]\n    have hd : (2 * z.toNat - 1 + 1) / 2 = z.toNat := by omega\n    rw [hd, ht]\n  · simp only [a393434Rank, if_neg hz, a393434Unrank]\n    have ht : ((-z).toNat : ℤ) = -z := Int.toNat_of_nonneg (by omega)\n    have hm : (2 * (-z).toNat) % 2 ≠ 1 := by omega\n    rw [if_neg hm]\n    have hd : 2 * (-z).toNat / 2 = (-z).toNat := by omega\n    rw [hd, ht]\n    omega\n\nprivate theorem a393434AbsLeSum (l : List ℤ) (z : ℤ) (hz : z ∈ l) :\n    z.natAbs ≤ (l.map Int.natAbs).sum := by\n  induction l with\n  | nil => simp at hz\n  | cons x l ih =>\n      simp only [List.mem_cons] at hz\n      simp only [List.map_cons, List.sum_cons]\n      rcases hz with rfl | hz\n      · omega\n      · have := ih hz\n        omega\n\nprivate theorem a393434ExistsNext (l : List ℤ) (c : ℤ) :\n    ∃ r, a393434Unrank r ∉ l ∧ a393434IsFactorial (c - a393434Unrank r).natAbs := by\n  let N := (l.map Int.natAbs).sum + c.natAbs + 2\n  let z : ℤ := c + (Nat.factorial N : ℤ)\n  have hN : 1 ≤ N := by dsimp [N]; omega\n  have hf := Nat.self_le_factorial N\n  have hc := Int.natCast_natAbs c\n  have hz : (l.map Int.natAbs).sum < z := by dsimp [z, N] at *; omega\n  refine ⟨a393434Rank z, ?_, ?_⟩\n  · rw [a393434UnrankRank]\n    intro hm\n    have hb := a393434AbsLeSum l z hm\n    have ha := Int.natCast_natAbs z\n    omega\n  · rw [a393434UnrankRank]\n    refine ⟨N, hN, ?_⟩\n    have hd : c - z = -(Nat.factorial N : ℤ) := by dsimp [z]; omega\n    rw [hd]\n    simp\n\n-- Choose the first eligible integer in the enumeration.\nprivate noncomputable def a393434Next (l : List ℤ) (c : ℤ) : ℤ := by\n  classical exact a393434Unrank (Nat.find (a393434ExistsNext l c))\n\n-- The history is stored newest first, starting with zero.\nprivate noncomputable def a393434Terms : ℕ → List ℤ\n  | 0 => [0]\n  | n + 1 => a393434Next (a393434Terms n) ((a393434Terms n).headD 0) :: a393434Terms n\n\nprivate noncomputable def a393434Term (n : ℕ) : ℤ := (a393434Terms n).headD 0\n\n-- Every integer occurs in OEIS A393434.\ndef wishpool_target_prop : Prop := ∀ z : ℤ, ∃ n : ℕ, a393434Term n = z\n",
+    "state": "preparing",
+    "target_digest": "d4e1847adda34bc21860fc9b2a332297b2bd3b09d7ae3414cc0d69e115fd8332"
+  },
+  "target_id": "proposition"
+}

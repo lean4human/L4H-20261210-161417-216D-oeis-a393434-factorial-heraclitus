@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The base case uses the actual head of [0]. Every successor is built by cons, so headD always reads an existing term.",
+      "clause": "domain-and-initial-term",
+      "conclusion": "The head of the singleton initial history gives a393434Term 0 = 0 with the intended index and value types.",
+      "definitions": "a393434Terms builds a List ℤ for each natural index. a393434Term takes its head to obtain the integer at that index.",
+      "dependencies": "This identification uses the displayed base and successor equations for a393434Terms and the head in a393434Term.",
+      "hypotheses": "The source fixes the initial value at zero. The initial history [0] implements this stipulation without a free initial variable.",
+      "nonvacuity": "Index zero exists in the Lean domain and supplies an occurrence of the integer zero directly.",
+      "quantifiers": "The recurrence defines an integer-valued function on every natural number, beginning at index zero.",
+      "scope_and_credit": "The initial value is in the OEIS sequence header at HTML line 131. OFFSET at line 184 gives zero as the starting index.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At index one the prior list is [0]. The newest previous term and every earlier term are included at later steps.",
+      "clause": "all-previous-terms",
+      "conclusion": "The chosen rank satisfies the history exclusion in the recurrence. Cons preserves every older term for later exclusions.",
+      "definitions": "At step m+1, a393434Terms m stores a(m) through a(0) in reverse order. List membership ignores this reversal.",
+      "dependencies": "The membership condition a393434Unrank r ∉ l is used by Nat.find, and the recursion passes the prior list as l.",
+      "hypotheses": "The conjunction in a393434ExistsNext tests absence from the whole history, and the successor call passes exactly that list.",
+      "nonvacuity": "The existence lemma constructs an eligible integer beyond the finite history via c plus a sufficiently large factorial.",
+      "quantifiers": "For every positive index, a candidate is tested against all terms from index zero through its immediate predecessor.",
+      "scope_and_credit": "The words “not yet in the sequence” occur in OEIS line 131. Reverse list storage is a Lean implementation detail.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=1 the distance is 1. The witness k=0 is excluded, and no allowed factorial has value zero.",
+      "clause": "positive-factorial",
+      "conclusion": "The predicate accepts exactly the positive-index factorial distances allowed by the source, including unit distance.",
+      "definitions": "a393434IsFactorial represents equality of the natural distance d to Nat.factorial k for some k with 1 ≤ k.",
+      "dependencies": "The correspondence uses the Nat.factorial operation from Mathlib and the explicit positive-witness bound in the target.",
+      "hypotheses": "The source calls for a factorial jump with integer k at least one. Such integers correspond exactly to the Lean witnesses.",
+      "nonvacuity": "A legal factorial distance always exists beyond any given finite history. The target constructs one explicitly in a393434ExistsNext.",
+      "quantifiers": "Each candidate distance may have its own witness k, and that witness is required to be a positive natural number.",
+      "scope_and_credit": "The OEIS header at HTML line 131 states “a factorial number k!, k >= 1” as part of the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Equal candidate and previous values give distance zero. Candidates on either side of the predecessor use the same magnitude test.",
+      "clause": "ordinary-absolute-distance",
+      "conclusion": "Symmetry of absolute distance identifies (c − z).natAbs with the frozen manuscript’s |z−a(n−1)| when c=a(n−1).",
+      "definitions": "The current integer c and candidate are subtracted in ℤ. Int.natAbs takes the natural magnitude of that difference.",
+      "dependencies": "The distance expression is in a393434ExistsNext. The successor case of a393434Terms supplies c through headD 0.",
+      "hypotheses": "The previous term is the head of the full prior history. The candidates retain their integer signs before subtraction.",
+      "nonvacuity": "Taking a candidate c + N! gives magnitude N! for its difference from c, and the witness in the target clears the history.",
+      "quantifiers": "The distance test is applied to every candidate integer relative to the immediately preceding integer at the current step.",
+      "scope_and_credit": "OEIS line 131 specifies absolute difference between successive terms. Frozen README line 15 expresses it using a candidate variable.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Zero is the sole integer of absolute value zero. For each positive magnitude m, +m has rank 2m−1 and −m has rank 2m.",
+      "clause": "least-absolute-value-and-positive-tie",
+      "conclusion": "Nat.find takes the least eligible rank. Its integer value has minimum absolute value and obeys the positive tie rule.",
+      "definitions": "a393434Unrank maps ranks to 0, 1, −1, 2, −2, and so on. This orders absolute values increasingly and chooses the positive sign first.",
+      "dependencies": "The correspondence uses a393434Unrank, the right-inverse property a393434UnrankRank, and least-witness selection by Nat.find.",
+      "hypotheses": "The eligible ranks are precisely those with unused integer values and an allowed factorial distance from the previous term.",
+      "nonvacuity": "a393434ExistsNext gives a rank witness for any finite history and current integer. a393434UnrankRank covers every candidate integer.",
+      "quantifiers": "At each positive index the minimization ranges over all eligible integers in the complete natural-rank enumeration.",
+      "scope_and_credit": "The least-absolute-value rule and positive preference are in OEIS line 131. Neither requires a claimed pattern of factorial blocks.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal integer domain covers negative integers, zero, and positive integers. The existential index may be zero.",
+      "clause": "every-integer-occurs",
+      "conclusion": "wishpool_target_prop states the positive integer-occurrence proposition. The pinned upstream result : claim proves that direction.",
+      "definitions": "a393434Term is the individual term of the concrete factorial recurrence established by the preceding clauses.",
+      "dependencies": "The frozen proposition uses local definitions. Its reference proof applies the fixed Trureturing result to the corresponding definitions.",
+      "hypotheses": "The proposition has no extra premises on z, n, or an arbitrary sequence. The recurrence and initial value are fixed in the definitions.",
+      "nonvacuity": "The recurrence gives a total sequence on natural indices. The universal statement requires actual indices even for negative integers of unbounded magnitude.",
+      "quantifiers": "For each integer z there exists a natural index n, allowed to depend on z, with a393434Term n = z.",
+      "scope_and_credit": "OEIS COMMENTS line 202 states the conjecture. The entry credits Sloane at line 344. The full formal proof is credited to the pinned Trureturing declaration.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "9251a6b09d9b6f08cb950f1c70a71a96cb492c1470cf8a11c33456544581d62d",
+  "repository": "lean4human/L4H-20261210-161417-216D-oeis-a393434-factorial-heraclitus",
+  "reviewer_operation": "site-review-YWdAqUrnjIQQy351DaRdevQL3uy-KzXa_yzwuvelpU8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The sequence header and OFFSET establish the initial condition and the literal greedy recurrence, with every past term excluded, ordinary absolute distance, a positive factorial witness, minimal absolute value and the positive tie rule. The first sentence of the second COMMENTS paragraph asks for every integer to appear, which the target expresses with an existential natural index for each integer. The remainder of that paragraph discusses a power-of-two analogy and observations about blocks. The Trureturing archive identifies an independent closed-expression question about negative block order. Those passages fix the surrounding literature scope; the target covers the complete integer-occurrence conjecture.",
+  "source_digest": "d75c33342e7214a75a032984788d8c4ef551fbb8f24a4f8b21f2e775723a1864",
+  "target_id": "proposition"
+}
