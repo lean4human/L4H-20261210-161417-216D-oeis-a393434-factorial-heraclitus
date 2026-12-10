@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-161417-216D-oeis-a393434-factorial-heraclitus",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a\\colon\\mathbb{N}\\to\\mathbb{Z}$ be the factorial Heraclitus transform, with $a(0)=0$. For each $n\\ge 1$, consider the integers absent from $a(0),\\ldots,a(n-1)$ whose distance from $a(n-1)$ is $k!$ for some integer $k\\ge 1$. Define $a(n)$ to be the eligible integer of smallest absolute value, preferring the positive integer in a tie.\n\nThe conjecture is that every integer appears in the sequence, that is, $\\forall z\\in\\mathbb{Z}\\ \\exists n\\in\\mathbb{N}\\quad a(n)=z$.",
+          "title": "The integer-occurrence conjecture for the factorial Heraclitus transform (OEIS A393434)",
+          "value": "The conjecture asks whether the greedy walk visits every integer when its permitted jump lengths are the positive factorials."
+        },
+        "zh": {
+          "statement": "设 $a\\colon\\mathbb{N}\\to\\mathbb{Z}$ 为阶乘赫拉克利特变换，且 $a(0)=0$。对每个 $n\\ge 1$，从未在 $a(0),\\ldots,a(n-1)$ 中出现、且与 $a(n-1)$ 的距离为某个正整数 $k$ 的阶乘 $k!$ 的整数中，取绝对值最小者作为 $a(n)$。绝对值相同时优先取正整数。\n\n猜想该数列遍历所有整数，即 $\\forall z\\in\\mathbb{Z}\\ \\exists n\\in\\mathbb{N}\\quad a(n)=z$。",
+          "title": "阶乘赫拉克利特变换遍历所有整数的猜想（OEIS A393434）",
+          "value": "该猜想询问，当允许的步长为正整数的阶乘时，这条贪心路径是否到达每个整数。"
+        }
+      },
+      "source": {
+        "authors": [
+          "N. J. A. Sloane"
+        ],
+        "locator": "A393434, sequence definition and OFFSET, and COMMENTS, second paragraph opening “It is conjectured that every integer appears in this sequence.”",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry credits N. J. A. Sloane and states the conjecture in COMMENTS. Trureturing proves the full integer-occurrence statement in D5.S3.Combinatorics.Permutation.FactorialHeraclitusTransform.result at 5c944556f920f3b2806b458e82866ad0544e7b5b.",
+        "revision": "0fd30adefd999226d2c11e98cb397d4a80d8f491",
+        "sha256": "d75c33342e7214a75a032984788d8c4ef551fbb8f24a4f8b21f2e775723a1864"
+      },
+      "state": "preparing",
+      "target_digest": "d4e1847adda34bc21860fc9b2a332297b2bd3b09d7ae3414cc0d69e115fd8332"
+    }
+  }
 }
